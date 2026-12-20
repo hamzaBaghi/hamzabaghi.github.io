@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المتشابهات — تطبيق مجاني لحفظ متشابهات القرآن</title>
+<meta name="description" content="حافظ القرآن وبتتلخبط في بعض المواضع؟ تطبيق المتشابهات بيجمعلك الآيات المتشابهة في اللفظ، ويوريك الفرق بينها موضع بموضع، مع اختبارات وتحدي يومي وتتبع لنسبة إتقانك. مجاني للأندرويد على جوجل بلاي.">
+<meta name="theme-color" content="#FAF5E9">
+
+<link rel="canonical" href="https://hamzabaghi.github.io/mutashabihat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="المتشابهات">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="المتشابهات — تطبيق مجاني لحفظ متشابهات القرآن">
+<meta property="og:description" content="حافظ القرآن وبتتلخبط في بعض المواضع؟ الآيات المتشابهة في اللفظ، الفرق بينها موضع بموضع، اختبارات وتحدي يومي، ونسبة إتقانك قدامك. مجاني على جوجل بلاي.">
+<meta property="og:url" content="https://hamzabaghi.github.io/mutashabihat/">
+<meta property="og:image" content="https://hamzabaghi.github.io/mutashabihat/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="صفحة تطبيق المتشابهات مع شاشة من التطبيق">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="المتشابهات — تطبيق مجاني لحفظ متشابهات القرآن">
+<meta name="twitter:description" content="الآيات المتشابهة في اللفظ، الفرق بينها موضع بموضع، اختبارات وتحدي يومي، ونسبة إتقانك قدامك. مجاني على جوجل بلاي.">
+<meta name="twitter:image" content="https://hamzabaghi.github.io/mutashabihat/assets/og.jpg">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#FAF5E9;
+    --bg-soft:#F3ECDB;
+    --card:#FFFFFF;
+    --green:#14624A;
+    --green-deep:#0E4A37;
+    --green-soft:#E3EEE6;
+    --gold:#C0992C;
+    --gold-soft:#F6ECD1;
+    --ink:#16241E;
+    --muted:#5C6B62;
+    --line:#E4DBC7;
+    --radius:20px;
+    --shadow:0 18px 40px -22px rgba(20,98,74,.45);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Tajawal","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto}
+  a{color:var(--green)}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(250,245,233,.92);
+    backdrop-filter:saturate(140%) blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand svg{width:32px;height:32px;flex:none}
+  .brand b{font-size:1.18rem;font-weight:800;letter-spacing:0}
+  .mini-cta{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--green);color:#fff;text-decoration:none;
+    font-weight:700;font-size:.92rem;padding:9px 16px;border-radius:999px;
+    white-space:nowrap;
+  }
+  .mini-cta:hover{background:var(--green-deep)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:38px 0 10px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset-inline-end:-140px;top:-120px;
+    width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle,rgba(192,153,44,.18),rgba(192,153,44,0) 70%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--gold-soft);color:#7A5F13;
+    font-size:.82rem;font-weight:700;padding:6px 14px;border-radius:999px;
+    margin:0 0 16px;border:1px solid #EBDCB4;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#2E9E6B;display:inline-block}
+  h1{
+    margin:0 0 16px;
+    font-size:clamp(1.85rem,7.2vw,3.15rem);
+    line-height:1.34;
+    font-weight:800;
+    letter-spacing:-.2px;
+  }
+  h1 .mark{position:relative;white-space:nowrap}
+  h1 .mark::after{
+    content:"";position:absolute;inset-inline:-2px;bottom:.06em;height:.34em;
+    background:#F1DFA8;border-radius:4px;z-index:-1;
+  }
+  .lead{
+    margin:0 0 26px;color:var(--muted);font-size:1.06rem;max-width:34ch;
+  }
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;max-width:420px;
+    background:var(--green);color:#fff;text-decoration:none;
+    font-weight:800;font-size:1.12rem;
+    padding:17px 22px;border-radius:16px;
+    box-shadow:0 14px 26px -14px rgba(20,98,74,.7);
+    transition:transform .15s ease, background .15s ease;
+  }
+  .cta:hover{background:var(--green-deep);transform:translateY(-1px)}
+  .cta:focus-visible,.mini-cta:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .cta svg{width:22px;height:22px;flex:none}
+  .fineprint{margin:12px 0 0;font-size:.88rem;color:var(--muted)}
+  .fineprint .sep{opacity:.5;margin:0 6px}
+
+  .hero-visual{margin:30px auto 0;max-width:276px}
+
+  /* ---------- phone frame ---------- */
+  .phone{
+    position:relative;
+    padding:9px;
+    border-radius:34px;
+    background:linear-gradient(160deg,#1B4B3B,#0C3427 60%,#123F30);
+    box-shadow:var(--shadow), 0 2px 0 rgba(255,255,255,.06) inset;
+  }
+  .phone img{display:block;width:100%;height:auto;border-radius:26px;background:#fff}
+  .phone::after{
+    content:"";position:absolute;top:16px;inset-inline-start:50%;
+    transform:translateX(50%);width:64px;height:5px;border-radius:99px;
+    background:rgba(255,255,255,.22);
+  }
+
+  /* ---------- sections ---------- */
+  section{position:relative}
+  .section{padding:44px 0}
+  .section-head{max-width:36ch;margin:0 0 28px}
+  .kicker{
+    display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.06em;
+    color:var(--green);background:var(--green-soft);
+    padding:5px 12px;border-radius:999px;margin:0 0 14px;
+  }
+  h2{margin:0 0 10px;font-size:clamp(1.4rem,4.8vw,2rem);line-height:1.4;font-weight:800}
+  .section-head p{margin:0;color:var(--muted)}
+
+  .feature{
+    display:grid;gap:22px;align-items:center;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    margin:0 0 18px;
+    box-shadow:0 10px 30px -26px rgba(22,36,30,.6);
+  }
+  .feature-media{max-width:204px;margin:0 auto}
+  .feature-media .phone{padding:7px;border-radius:28px}
+  .feature-media .phone img{border-radius:21px}
+  .feature-media .phone::after{display:none}
+  .feature h3{margin:6px 0 8px;font-size:1.2rem;line-height:1.5;font-weight:800}
+  .feature p{margin:0;color:var(--muted);font-size:.98rem}
+  .tag{
+    display:inline-block;font-size:.78rem;font-weight:700;
+    color:#7A5F13;background:var(--gold-soft);
+    padding:4px 11px;border-radius:999px;border:1px solid #EBDCB4;
+  }
+
+  /* ---------- example ---------- */
+  .example{
+    background:linear-gradient(180deg,#F1EEE0,#FAF5E9);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px;
+  }
+  .example .verse{
+    font-family:"Noto Naskh Arabic","Amiri",serif;
+    font-size:1.5rem;line-height:2.15;text-align:center;
+    margin:16px 0 8px;color:var(--green-deep);
+    letter-spacing:0;
+  }
+  .example .meta{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 18px}
+  .places{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+  .place{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;font-size:.96rem;
+  }
+  .place .where{font-weight:700}
+  .place .diff{
+    font-family:"Noto Naskh Arabic","Amiri",serif;font-size:1.18rem;line-height:1.9;color:var(--green);
+    background:var(--green-soft);border-radius:8px;padding:2px 10px;
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery{
+    display:grid;grid-auto-flow:column;grid-auto-columns:62%;
+    gap:14px;overflow-x:auto;padding:4px 20px 18px;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .gallery::-webkit-scrollbar{display:none}
+  .shot{scroll-snap-align:center}
+  .shot img{display:block;width:100%;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 24px -22px rgba(22,36,30,.8)}
+  .shot span{display:block;margin-top:8px;font-size:.85rem;color:var(--muted);text-align:center}
+
+  /* ---------- final cta ---------- */
+  .final{
+    background:var(--green);color:#fff;
+    border-radius:26px;padding:34px 22px;text-align:center;
+    margin:0 0 10px;
+  }
+  .final h2{color:#fff}
+  .final p{color:#DCEAE2;margin:0 0 22px}
+  .final .cta{background:#fff;color:var(--green-deep);margin:0 auto;box-shadow:0 14px 30px -16px rgba(0,0,0,.45)}
+  .final .cta:hover{background:#F4EFE0;color:var(--green-deep)}
+  .final .fineprint{color:#CBE0D5;margin-top:18px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:26px 0 34px;margin-top:44px}
+  footer .wrap{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+  footer .brand b{font-size:1rem}
+  footer nav{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+  footer a{font-size:.9rem;color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--green);text-decoration:underline}
+  footer small{color:var(--muted);font-size:.8rem}
+
+  @media (min-width:820px){
+    body{font-size:18px}
+    .hero{padding:56px 0 20px}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+    .hero-visual{margin:0;max-width:318px;justify-self:center}
+    .lead{max-width:38ch;font-size:1.1rem}
+    .cta{width:auto;min-width:360px;max-width:none}
+    .feature{grid-template-columns:minmax(0,1fr) 300px;gap:44px;padding:30px 34px;max-width:940px;margin-inline:auto}
+    .feature-media{max-width:none;justify-self:center;grid-column:2;grid-row:1}
+    .feature-text{grid-column:1;grid-row:1;max-width:52ch}
+    .feature.reverse{grid-template-columns:300px minmax(0,1fr)}
+    .feature.reverse .feature-media{grid-column:1}
+    .feature.reverse .feature-text{grid-column:2}
+    .feature h3{font-size:1.35rem}
+    .feature p{font-size:1rem}
+    .places{grid-template-columns:repeat(3,1fr)}
+    .place{flex-direction:column;align-items:flex-start;gap:6px}
+    .gallery{grid-auto-columns:24%;padding:4px 0 18px;gap:18px}
+    .example{padding:34px}
+    .example .verse{font-size:1.95rem}
+    .final{padding:52px 40px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="المتشابهات">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect width="48" height="48" rx="13" fill="#14624A"/>
+        <path d="M14 30.5 21 20l4 6.2 3-4.3 6 8.6" stroke="#F0D48A" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M13 35.5h22" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <b>المتشابهات</b>
+    </a>
+    <a class="mini-cta" href="https://play.google.com/store/apps/details?id=com.hamzabaghi.mutashabihat" rel="noopener">حمّل التطبيق</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> تطبيق مجاني للأندرويد</p>
+          <h1>حافظ القرآن وبتتلخبط في بعض <span class="mark">المواضع؟</span></h1>
+          <p class="lead">تطبيق «المتشابهات» بيلمّلك الآيات اللي بتتشابه في اللفظ، ويوريك الفرق بينها موضع بموضع، وبيختبرك عليها لحد ما تثبت في حفظك.</p>
+          <a class="cta" href="https://play.google.com/store/apps/details?id=com.hamzabaghi.mutashabihat" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.2 2.4a1 1 0 0 0-.5.9v17.4a1 1 0 0 0 .5.9l9.2-9.6-9.2-9.6Zm10.4 8.4 3.2-3.3-9.4-5.3 6.2 8.6Zm0 2.4-6.2 8.6 9.4-5.3-3.2-3.3Zm4.6-1.2-2.3-2.4 2.4-2.5 2.9 1.7c.7.4.7 1.4 0 1.8l-3 1.4Z"/></svg>
+            حمّل مجانًا من جوجل بلاي
+          </a>
+          <p class="fineprint">التطبيق مجاني بالكامل<span class="sep">·</span>أندرويد</p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone">
+            <img src="assets/home.webp" width="560" height="1135" alt="الشاشة الرئيسية لتطبيق المتشابهات: التحدي اليومي واختصارات المتشابهات والاختبارات" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">جوه التطبيق</span>
+        <h2 id="features-h">إيه اللي هيساعدك تحفظ من غير ما تتلخبط</h2>
+        <p>كل حاجة مبنية على حاجة واحدة: إنك تشوف الآيات المتشابهة جنب بعض، وتعرف الفرق بينها.</p>
+      </div>
+
+      <article class="feature">
+        <div class="feature-media">
+          <div class="phone">
+            <img src="assets/types.webp" width="560" height="1130" alt="شاشة المتشابهات مقسّمة على أنواع: تشابه لفظي، ترتيب، فواتح، خواتيم" loading="lazy">
+          </div>
+        </div>
+        <div class="feature-text">
+          <span class="tag">المكتبة</span>
+          <h3>حوالي ١٠٠٠ متشابهة، وبيتم إضافة المزيد باستمرار</h3>
+          <p>المتشابهات متقسّمة على خمسة أنواع: تطابق، لفظي، ترتيب، فواتح، خواتيم. وكل مجموعة بتوريك عدد مواضعها في القرآن قبل ما تفتحها.</p>
+        </div>
+      </article>
+
+      <article class="feature reverse">
+        <div class="feature-media">
+          <div class="phone">
+            <img src="assets/juz.webp" width="560" height="1131" alt="شاشة أجزاء القرآن في تطبيق المتشابهات، كل جزء بعدد المتشابهات اللي فيه" loading="lazy">
+          </div>
+        </div>
+        <div class="feature-text">
+          <span class="tag">الأقسام</span>
+          <h3>دوّر بالسورة أو بالجزء</h3>
+          <p>مش لازم تدور في كل حاجة. اختار السورة أو الجزء اللي بتراجعه، وهتلاقي المتشابهات اللي فيه على طول.</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-media">
+          <div class="phone">
+            <img src="assets/quiz-question.webp" width="560" height="1130" alt="سؤال من اختبار في تطبيق المتشابهات: اذكر مواضع الآية، سؤال ٣ من ١٥" loading="lazy">
+          </div>
+        </div>
+        <div class="feature-text">
+          <span class="tag">الاختبارات</span>
+          <h3>اختبارات ملهاش آخر، وتحدي يومي من ١٥ سؤال</h3>
+          <p>اختبر نفسك في سورة أو جزء معيّن، أو خد التحدي اليومي: ١٥ سؤال كل يوم، وكل سؤال بيتقيّم بعد ما تجاوب وتشوف الحل الكامل.</p>
+        </div>
+      </article>
+
+      <article class="feature reverse">
+        <div class="feature-media">
+          <div class="phone">
+            <img src="assets/profile.webp" width="560" height="1135" alt="شاشة حسابي في تطبيق المتشابهات: نسبة الإتقان وتقدمك عبر الوقت وعدد المراجعات" loading="lazy">
+          </div>
+        </div>
+        <div class="feature-text">
+          <span class="tag">المتابعة</span>
+          <h3>شوف نسبة إتقانك وهي بتزيد</h3>
+          <p>التطبيق بيتابع مراجعاتك واختباراتك، وبيوريك نسبة الإتقان وتقدمك عبر الوقت، عشان تعرف إيه اللي محتاج ترجعله تاني.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="example-h">
+    <div class="wrap">
+      <div class="example">
+        <span class="kicker">مثال من التطبيق</span>
+        <h2 id="example-h">تشابه الخواتيم: آية واحدة في تلات سور</h2>
+        <p style="margin:0;color:var(--muted)">الخاتمة واحدة، والبداية هي اللي بتختلف. التطبيق بيجمعلك المواضع كلها في مكان واحد.</p>
+        <p class="verse">﴿فَلَبِئْسَ مَثْوَى الْمُتَكَبِّرِينَ﴾</p>
+        <p class="meta">نهاية الآية في سورة النحل والزمر وغافر</p>
+        <ul class="places">
+          <li class="place"><span class="where">النحل ٢٩</span><span class="diff">فَادْخُلُوا</span></li>
+          <li class="place"><span class="where">الزمر ٧٢</span><span class="diff">قِيلَ ادْخُلُوا</span></li>
+          <li class="place"><span class="where">غافر ٧٦</span><span class="diff">ادْخُلُوا</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="gallery-h" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">لقطة سريعة</span>
+        <h2 id="gallery-h">شكل التطبيق</h2>
+      </div>
+    </div>
+    <div class="gallery" role="list">
+      <div class="shot" role="listitem">
+        <img src="assets/surah-verses.webp" width="560" height="1129" alt="متشابهات سورة النحل، كل مجموعة بعدد مواضعها" loading="lazy">
+        <span>متشابهات السورة</span>
+      </div>
+      <div class="shot" role="listitem">
+        <img src="assets/detail.webp" width="560" height="1128" alt="صفحة تشابه بتعرض المواضع الثلاثة للآية كاملة" loading="lazy">
+        <span>المواضع كاملة</span>
+      </div>
+      <div class="shot" role="listitem">
+        <img src="assets/links.webp" width="560" height="1131" alt="قسم الروابط اللي بتساعدك تربط بين المتشابهات" loading="lazy">
+        <span>روابط تساعدك تحفظ</span>
+      </div>
+      <div class="shot" role="listitem">
+        <img src="assets/quiz-surah.webp" width="560" height="1133" alt="اختيار السورة للاختبار، مع عدد أسئلة كل سورة" loading="lazy">
+        <span>اختبار في سورة</span>
+      </div>
+      <div class="shot" role="listitem">
+        <img src="assets/quiz-start.webp" width="560" height="1132" alt="شاشة بدء اختبار جديد في التطبيق: عدد لا نهائي من الاختبارات" loading="lazy">
+        <span>اختبارات بلا نهاية</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:14px">
+    <div class="wrap">
+      <div class="final">
+        <h2>جاهز تثبّت متشابهاتك؟</h2>
+        <p>نزّل التطبيق وابدأ من التحدي اليومي، أو راجع المتشابهات اللي بتتلخبط فيها.</p>
+        <a class="cta" href="https://play.google.com/store/apps/details?id=com.hamzabaghi.mutashabihat" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.2 2.4a1 1 0 0 0-.5.9v17.4a1 1 0 0 0 .5.9l9.2-9.6-9.2-9.6Zm10.4 8.4 3.2-3.3-9.4-5.3 6.2 8.6Zm0 2.4-6.2 8.6 9.4-5.3-3.2-3.3Zm4.6-1.2-2.3-2.4 2.4-2.5 2.9 1.7c.7.4.7 1.4 0 1.8l-3 1.4Z"/></svg>
+          حمّل مجانًا من جوجل بلاي
+        </a>
+        <p class="fineprint">التطبيق مجاني بالكامل<span class="sep">·</span>أندرويد</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="المتشابهات">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect width="48" height="48" rx="13" fill="#14624A"/>
+        <path d="M14 30.5 21 20l4 6.2 3-4.3 6 8.6" stroke="#F0D48A" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M13 35.5h22" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <b>المتشابهات</b>
+    </a>
+    <nav>
+      <a href="https://play.google.com/store/apps/details?id=com.hamzabaghi.mutashabihat" rel="noopener">التطبيق على جوجل بلاي</a>
+      <a href="https://mutashabihat-85105.web.app/privacy_policy.html" rel="noopener">سياسة الخصوصية</a>
+    </nav>
+    <small>التطبيق مجاني بالكامل · © ٢٠٢٦ المتشابهات</small>
+  </div>
+</footer>
+
+</body>
+</html>
