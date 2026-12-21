@@ -436,5 +436,20 @@
   </div>
 </footer>
 
+
+<script>
+/* عدّاد زيارات بسيط — بدون كوكيز وبدون بيانات شخصية */
+(function(){
+  var hit=function(name){
+    try{ fetch('https://abacus.jasoncameron.dev/hit/hamzabaghi-mutashabihat/'+name,{cache:'no-store'}).catch(function(){}); }catch(e){}
+  };
+  hit('landing');
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    while(t && t.tagName!=='A'){ t=t.parentElement; }
+    if(t && t.href && t.href.indexOf('play.google.com')>-1){ hit('play'); }
+  },true);
+})();
+</script>
 </body>
 </html>
